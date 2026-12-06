@@ -1,30 +1,29 @@
 <svg width="1200" height="300" viewBox="0 0 1200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="300" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="0%" stop-color="#090d16"/>
       <stop offset="50%" stop-color="#1e1b4b"/>
-      <stop offset="100%" stop-color="#450a0a"/>
+      <stop offset="100%" stop-color="#31102f"/>
     </linearGradient>
     <radialGradient id="glow1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#ec4899" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ec4899" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glow2" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#fb7185"/>
-      <stop offset="50%" stop-color="#c084fc"/>
-      <stop offset="100%" stop-color="#38bdf8"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#f43f5e"/>
     </linearGradient>
   </defs>
 
   <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
-  <circle cx="220" cy="145" r="210" fill="url(#glow2)"/>
-  <circle cx="980" cy="155" r="220" fill="url(#glow1)"/>
+  <circle cx="200" cy="145" r="210" fill="url(#glow2)"/>
+  <circle cx="990" cy="155" r="220" fill="url(#glow1)"/>
 
-  <!-- Subtle Grid -->
   <g stroke="#ffffff" stroke-opacity="0.05" stroke-width="1">
     <line x1="0" y1="60" x2="1200" y2="60"/>
     <line x1="0" y1="120" x2="1200" y2="120"/>
@@ -37,36 +36,33 @@
     <line x1="1000" y1="0" x2="1000" y2="300"/>
   </g>
 
-  <!-- Orbiting Sphere Emblem -->
   <g transform="translate(155,150)">
     <circle cx="0" cy="0" r="56" fill="#ffffff" fill-opacity="0.04" stroke="url(#accent)" stroke-width="2.5"/>
-    <ellipse cx="0" cy="0" rx="78" ry="24" transform="rotate(-22)" fill="none" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6"/>
-    <ellipse cx="0" cy="0" rx="78" ry="24" transform="rotate(28)" fill="none" stroke="#fb7185" stroke-opacity="0.55" stroke-width="1.6"/>
+    <ellipse cx="0" cy="0" rx="78" ry="24" transform="rotate(-22)" fill="none" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.6"/>
+    <ellipse cx="0" cy="0" rx="78" ry="24" transform="rotate(28)" fill="none" stroke="#f43f5e" stroke-opacity="0.6" stroke-width="1.6"/>
     <circle cx="0" cy="0" r="14" fill="url(#accent)"/>
     <circle cx="66" cy="-24" r="5" fill="#38bdf8"/>
-    <circle cx="-62" cy="28" r="5" fill="#fb7185"/>
+    <circle cx="-62" cy="28" r="5" fill="#f43f5e"/>
   </g>
 
-  <!-- Title & Tagline -->
   <text x="275" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="60" font-weight="800" fill="#ffffff" letter-spacing="2">EVENT SPHERE</text>
-  <rect x="275" y="145" width="380" height="4" rx="2" fill="url(#accent)"/>
-  <text x="275" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#e2e8f0">AI-Powered Smart Event Discovery, Clash-Free Matching &amp; QR Ticketing</text>
+  <rect x="275" y="145" width="420" height="4" rx="2" fill="url(#accent)"/>
+  <text x="275" y="184" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="500" fill="#e2e8f0">Unified Event Discovery, Seat-Safe Ticketing &amp; Attendee Networking</text>
 
-  <!-- Tech Pill Chips -->
   <g font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="600" fill="#f8fafc">
-    <rect x="275" y="210" width="128" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="339" y="230" text-anchor="middle">Spring Boot 3</text>
+    <rect x="275" y="210" width="132" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="341" y="230" text-anchor="middle">React · Next.js</text>
 
-    <rect x="415" y="210" width="136" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="483" y="230" text-anchor="middle">React + Tailwind</text>
+    <rect x="419" y="210" width="144" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="491" y="230" text-anchor="middle">Node.js · Express</text>
 
-    <rect x="563" y="210" width="154" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="640" y="230" text-anchor="middle">Supabase + RLS</text>
+    <rect x="575" y="210" width="124" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="637" y="230" text-anchor="middle">PostgreSQL</text>
 
-    <rect x="729" y="210" width="136" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="797" y="230" text-anchor="middle">Grounded Gemini</text>
+    <rect x="711" y="210" width="126" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="774" y="230" text-anchor="middle">Stripe · QR</text>
 
-    <rect x="877" y="210" width="120" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2"/>
-    <text x="937" y="230" text-anchor="middle">QR Check-In</text>
+    <rect x="849" y="210" width="110" height="30" rx="15" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.22"/>
+    <text x="904" y="230" text-anchor="middle">JWT Auth</text>
   </g>
 </svg>
