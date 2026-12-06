@@ -1,24 +1,57 @@
+<div align="center">
+
+<img src="./assets/banner.svg" alt="EventSphere Banner" width="100%" />
+
+<br/><br/>
+
 # EventSphere Project Documentation
 
-> **Project:** EventSphere – A Unified Event Discovery, Ticketing and Networking Platform
-> **Tech Stack:** React (Next.js) · Node.js + Express · PostgreSQL · Stripe · JWT
+**A Unified Event Discovery, Ticketing and Networking Platform**
+
+[![Next.js](https://img.shields.io/badge/Frontend-React_(Next.js)-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![Node.js](https://img.shields.io/badge/Backend-Node.js_%2B_Express-15803d?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://expressjs.com)
+[![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-2563eb?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Stripe](https://img.shields.io/badge/Payments-Stripe_API-635bff?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com)
+[![JWT](https://img.shields.io/badge/Auth-JWT_%2B_bcrypt-b91c1c?style=for-the-badge&logo=jsonwebtokens&logoColor=white)](https://jwt.io)
+
+<p>
+  <a href="#1-problem-domain">Problem</a> •
+  <a href="#2-literature-survey">Survey</a> •
+  <a href="#3-major-objective-and-scope-of-the-project">Scope</a> •
+  <a href="#4-problem-analysis-and-requirement-specification">Requirements</a> •
+  <a href="#5-detailed-design-modeling-and-erddfd">Architecture &amp; ERD/DFD</a> •
+  <a href="#6-coding">Coding &amp; API</a> •
+  <a href="#7-snapshots-output">Wireframes &amp; Logs</a> •
+  <a href="#8-project-limitation-and-future-scope">Future Scope</a> •
+  <a href="#9-references">References</a>
+</p>
+
+</div>
 
 ---
 
 ## 1. Problem Domain
 
-The events ecosystem, covering conferences, workshops, concerts, college fests and community meetups, is large but poorly connected. Three core problems motivate EventSphere.
+The events ecosystem—covering conferences, workshops, concerts, college fests, and community meetups—is large but poorly connected. Three core problems motivate **EventSphere**:
 
-### 1.1 Fragmentation
-Users struggle to find events because listings are spread across many platforms, social media pages, college notice boards and messaging groups. There is no single place to search by interest, location and date, so attendees miss relevant events and organizers miss relevant audiences.
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <h3>🔍 1.1 Fragmentation</h3>
+      Listings are scattered across social media pages, notice boards, and messaging groups with no single place to search by interest, location, and date—causing attendees to miss events and organizers to miss audiences.
+    </td>
+    <td width="33%" valign="top">
+      <h3>⚙️ 1.2 Operational Inefficiency</h3>
+      Organizers stitch together separate tools for ticketing, guest lists, check-in spreadsheets, promotion, and emails—leading to duplicate entry, reconciliation errors, overbooking, and weak visibility.
+    </td>
+    <td width="33%" valign="top">
+      <h3>🤝 1.3 Networking Gaps</h3>
+      Attendees mostly meet people by chance. There is no centralized hub for connecting <b>before</b> (who else is attending?), <b>during</b> (who shares my interests?), and <b>after</b> an event.
+    </td>
+  </tr>
+</table>
 
-### 1.2 Operational Inefficiency
-Organizers typically stitch together disjointed tools: one for ticketing, another for guest lists, a spreadsheet for check-in, social media for promotion and a separate service for emails. This leads to duplicate data entry, reconciliation errors, overbooking, and little insight into how an event is actually performing.
-
-### 1.3 Networking Gaps
-Attendees mostly meet people by chance. There is no centralized hub for connecting **before** an event (who else is attending?), **during** it (who shares my interests?) and **after** it (how do I stay in touch?). The value of an event is therefore only partly realized.
-
-**EventSphere** addresses these gaps with one platform that unifies discovery, secure booking, organizer operations, real-time analytics and attendee community features.
+> **EventSphere** unifies discovery, seat-safe booking, organizer operations, real-time analytics, and attendee community features inside one platform.
 
 ---
 
@@ -26,87 +59,102 @@ Attendees mostly meet people by chance. There is no centralized hub for connecti
 
 ### 2.1 Comparison of Existing Platforms
 
-| Aspect | **Eventbrite** | **Meetup** | **LinkedIn Events** | **EventSphere (proposed)** |
-|---|---|---|---|---|
-| Primary focus | Ticketing and event discovery | Recurring interest-based groups | Professional networking events | Discovery + ticketing + networking in one hub |
-| Ticketing and payments | Strong, built in | Limited; mainly RSVP | Mostly free RSVP | Built-in secure booking with Stripe |
-| Organizer tools | Good dashboards, check-in apps | Group management, basic RSVP tracking | Minimal | Unified dashboard with real-time analytics |
-| Networking features | Weak (mostly post-registration emails) | Group-based discussion and chat | Strong via professional graph | Pre-, during- and post-event attendee connections |
-| Analytics | Sales and attendance reports | Basic attendance counts | Limited | Live registration, revenue and engagement analytics |
-| Feedback loop | Basic surveys | Ratings and comments | Limited | Structured post-event reviews feeding organizer insights |
-| Typical drawbacks | Service fees per ticket; networking is an afterthought | Organizer subscription; weak ticketing | Not designed for paid events or detailed operations | Scope limited to a first release (see Section 8) |
+| Aspect | **Eventbrite** | **Meetup** | **LinkedIn Events** | **EventSphere (Proposed)** |
+| :--- | :--- | :--- | :--- | :--- |
+| **Primary focus** | Ticketing and event discovery | Recurring interest-based groups | Professional networking events | **Discovery + ticketing + networking in one hub** |
+| **Ticketing & payments** | Strong, built in | Limited; mainly RSVP | Mostly free RSVP | **Built-in secure booking with Stripe** |
+| **Organizer tools** | Good dashboards, check-in apps | Group management, basic RSVP | Minimal | **Unified dashboard with real-time analytics** |
+| **Networking features** | Weak (post-registration emails) | Group discussion and chat | Strong via professional graph | **Pre-, during- and post-event connections** |
+| **Analytics** | Sales and attendance reports | Basic attendance counts | Limited | **Live registration, revenue & engagement stats** |
+| **Feedback loop** | Basic surveys | Ratings and comments | Limited | **Structured reviews feeding organizer insights** |
+| **Typical drawbacks** | Service fees; weak networking | Subscription fee; weak ticketing | Not built for paid/detailed ops | Scope limited to first release (Section 8) |
 
 *Feature descriptions reflect the platforms' general positioning; verify specific details against current official documentation before final submission.*
 
 ### 2.2 Gap Analysis
 
-1. **No real-time, AI-powered networking recommendations.** Existing platforms recommend events, but rarely recommend *people* to meet based on shared interests, sessions and goals.
-2. **Integration complexity for small organizers.** Small clubs and independent organizers must combine ticketing, email, analytics and check-in tools themselves, which is costly and technically demanding.
-3. **Weak feedback loops.** Post-event feedback is usually a disconnected survey rather than data that feeds directly into the organizer's dashboard and future recommendations.
-4. **Networking disconnected from ticketing.** Networking tools and ticketing tools live in separate products, so attendee context (what they booked, what they attended) is not used to enable connections.
-
-EventSphere is designed to close these gaps with a single, simple, API-driven platform.
+1. **No real-time, AI-powered networking recommendations:** Existing platforms recommend events, but rarely recommend *people* to meet based on shared interests, sessions, and goals.
+2. **Integration complexity for small organizers:** Small clubs and independent organizers must combine ticketing, email, analytics, and check-in tools themselves.
+3. **Weak feedback loops:** Post-event feedback is usually a disconnected survey rather than data feeding into organizer dashboards and future recommendations.
+4. **Networking disconnected from ticketing:** Networking and ticketing live in separate products, so booking/attendance context is never leveraged for connections.
 
 ---
 
 ## 3. Major Objective and Scope of the Project
 
-### Objectives
+### 🎯 Objectives
 
-1. **Create a unified dashboard** where attendees see discovered events, bookings and connections, and organizers manage events, guests and promotion in one place.
-2. **Implement a secure booking system** with seat-safe transactions, payment gateway integration and tamper-resistant digital tickets.
-3. **Enable real-time event analytics** for organizers: registrations, revenue, check-ins and audience insights.
-4. **Foster community engagement** through attendee profiles, pre- and post-event networking and reviews.
+1. **Unified Dashboard:** Attendees view discovered events, bookings, and connections while organizers manage events, guests, and promotion in one place.
+2. **Secure Booking System:** Seat-safe ACID transactions, Stripe payment gateway integration, and tamper-resistant QR digital tickets.
+3. **Real-Time Analytics:** Live tracking of ticket sales, revenue, check-ins, and audience insights.
+4. **Community Engagement:** Attendee profiles, pre- and post-event networking, and verified reviews.
 
-### Scope
+### 📦 Scope
 
-**In scope**
-- User registration and authentication (attendees and organizers) with attendee profiles.
-- Event creation, editing and publishing with categories, venues and ticket tiers.
-- Event discovery with search and filters by location, category, date and price.
-- Ticket purchasing through a payment gateway, booking confirmation and QR tickets.
-- Organizer dashboard: sales, attendance and audience analytics.
-- Email notifications (confirmation, reminders, updates).
-- Post-event feedback and review system.
-
-**Out of scope (first release)**
-- Native mobile apps, VR or virtual-event hosting.
-- Multi-currency international payments.
-- On-site physical security or access-control hardware integration.
+<table>
+  <tr>
+    <th width="50%">✅ In Scope (First Release)</th>
+    <th width="50%">🚫 Out of Scope (First Release)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li>User authentication &amp; profiles (Attendee, Organizer)</li>
+        <li>Event CRUD, categories, venues &amp; ticket tiers</li>
+        <li>Search &amp; filters (location, category, date, price)</li>
+        <li>Stripe checkout, confirmation &amp; QR tickets</li>
+        <li>Organizer sales, attendance &amp; audience analytics</li>
+        <li>Email notifications &amp; post-event review system</li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li>Native mobile apps, VR, or virtual-event hosting</li>
+        <li>Multi-currency international payments &amp; cross-border tax</li>
+        <li>On-site physical turnstiles or access-control hardware</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 4. Problem Analysis and Requirement Specification
 
-### Functional Requirements
+<details open>
+<summary><b>📋 Functional Requirements (FR1–FR12)</b></summary>
 
 | ID | Requirement |
-|---|---|
-| FR1 | **Authentication:** Users register, log in and reset passwords; roles are Attendee, Organizer and Admin. |
-| FR2 | **Search and filter:** Events can be searched by keyword and filtered by location, category, date and price. |
-| FR3 | **Event management:** Organizers create, edit, publish and cancel events with multiple ticket tiers and capacities. |
-| FR4 | **Booking:** Attendees select tickets and quantity; the system reserves seats and prevents overselling. |
-| FR5 | **Secure payment:** Payment is processed through a payment gateway (Stripe); booking is confirmed only after verified payment. |
-| FR6 | **Ticket issuance:** A unique QR-coded ticket is issued per booked seat and available in the attendee's account. |
-| FR7 | **Email notifications:** Booking confirmation, event reminders, and change or cancellation notices. |
-| FR8 | **Organizer analytics:** Real-time dashboard with ticket sales, revenue, check-in rate and trends. |
-| FR9 | **Attendee profiles:** Users maintain profiles (bio, interests) and can see who is attending (with privacy controls). |
-| FR10 | **Check-in:** Organizers validate tickets by QR scan or code entry. |
-| FR11 | **Feedback:** After the event, attendees rate and review it; organizers view aggregated feedback. |
-| FR12 | **Admin moderation:** Admins manage users, approve or remove events and handle reported content. |
+| :---: | :--- |
+| `FR1` | **Authentication:** Users register, log in, and reset passwords; roles are `Attendee`, `Organizer`, and `Admin`. |
+| `FR2` | **Search and filter:** Events searched by keyword and filtered by location, category, date, and price. |
+| `FR3` | **Event management:** Organizers create, edit, publish, and cancel events with multiple ticket tiers and capacities. |
+| `FR4` | **Booking:** Attendees select tickets and quantity; system reserves seats and prevents overselling. |
+| `FR5` | **Secure payment:** Processed via Stripe; booking is confirmed only after verified payment webhook. |
+| `FR6` | **Ticket issuance:** Unique QR-coded ticket issued per booked seat in the attendee's account. |
+| `FR7` | **Email notifications:** Booking confirmation, event reminders, and change/cancellation notices. |
+| `FR8` | **Organizer analytics:** Real-time dashboard with ticket sales, revenue, check-in rate, and trends. |
+| `FR9` | **Attendee profiles:** Users maintain bio/interests and view public attendee lists with privacy controls. |
+| `FR10` | **Check-in:** Organizers validate tickets by QR scan or code entry. |
+| `FR11` | **Feedback:** Attendees rate and review attended events; organizers view aggregated ratings. |
+| `FR12` | **Admin moderation:** Admins manage users, approve/remove events, and handle reports. |
 
-### Non-Functional Requirements
+</details>
+
+<details>
+<summary><b>🛡️ Non-Functional Requirements</b></summary>
 
 | Category | Requirement |
-|---|---|
-| **Scalability** | Stateless API servers behind a load balancer; database indexing and caching so the system can scale horizontally. |
-| **Data security and privacy** | Passwords hashed with bcrypt; HTTPS everywhere; no card data stored (handled by Stripe); GDPR-aligned practices including consent, data export, account deletion and data minimization. |
-| **Responsiveness** | Mobile-first responsive UI that works on phones, tablets and desktops. |
-| **Low latency** | Booking and ticket transactions complete in under 2 seconds under normal load; common read APIs respond in under 500 ms. |
-| **Reliability** | ACID transactions for booking; idempotent payment webhooks; regular automated backups. |
-| **Usability** | Clear flows: discovery to confirmed ticket in a few steps; accessible design. |
-| **Maintainability** | Modular code (Auth, Booking, Analytics), documented API, automated tests. |
+| :--- | :--- |
+| **Scalability** | Stateless API servers behind a load balancer; DB indexing and Redis caching for horizontal scale. |
+| **Security & Privacy** | bcrypt password hashing; HTTPS everywhere; Stripe handles card data; GDPR-aligned consent, export &amp; deletion. |
+| **Responsiveness** | Mobile-first responsive UI across phones, tablets, and desktops. |
+| **Low Latency** | Booking transactions &lt; 2s under normal load; common read APIs &lt; 500 ms. |
+| **Reliability** | ACID transactions for booking; idempotent Stripe webhooks; automated backups. |
+| **Maintainability** | Modular architecture (`Auth`, `Booking`, `Analytics`), documented APIs, automated tests. |
 | **Availability** | Target 99% uptime with health checks and monitoring. |
+
+</details>
 
 ---
 
@@ -114,7 +162,7 @@ EventSphere is designed to close these gaps with a single, simple, API-driven pl
 
 ### 5.1 System Architecture (Client–Server)
 
-A three-tier client-server architecture is used: **Next.js/React** front end, **Node.js (Express)** REST API, and **PostgreSQL** database. PostgreSQL is chosen over a document database because bookings, tickets and payments need strict relational integrity and ACID transactions. Redis (optional) caches popular event lists.
+A three-tier client–server architecture separates the **Next.js / React** frontend, **Node.js (Express)** REST API, and **PostgreSQL** relational database (chosen for strict relational integrity and ACID seat-locking transactions), with optional **Redis** caching.
 
 ```mermaid
 flowchart LR
@@ -146,9 +194,7 @@ flowchart LR
     S5 --> EM
 ```
 
-### 5.2 Database Design (ERD)
-
-Entities: **User, Organizer, Category, Event, Ticket, Booking, Review.** An Organizer is a profile extension of a User who hosts events. A *Ticket* here is a ticket **type/tier** for an event (for example "Early Bird"). A *Booking* is a purchase by a user, and each booked seat generates a unique QR code stored in the booking's items.
+### 5.2 Database Design (ERD & Schema)
 
 ```mermaid
 erDiagram
@@ -229,13 +275,13 @@ erDiagram
     }
 ```
 
-**Key constraints and rules**
-- `quantity_sold <= quantity_total` enforced in a transaction with row locking, plus a `CHECK` constraint.
-- `payment_intent_id` is unique to make payment webhooks idempotent.
-- `UNIQUE (user_id, event_id)` on `REVIEW` allows one review per attendee per event, and reviews are allowed only if the user has a confirmed, checked-in booking.
-- Indexes on `event(city, start_time)`, `event(category_id)` and `booking(event_id)` support search and analytics.
+**Key Integrity Rules:**
+- `quantity_sold <= quantity_total` enforced transactionally via `SELECT ... FOR UPDATE` row locking + `CHECK` constraint.
+- `payment_intent_id` is `UNIQUE` to guarantee idempotent Stripe webhook handling.
+- `UNIQUE (user_id, event_id)` on `REVIEW` permits one verified review per checked-in attendee.
 
-**Core schema (PostgreSQL)**
+<details>
+<summary><b>🐘 Click to expand Core PostgreSQL Schema (DDL)</b></summary>
 
 ```sql
 CREATE TABLE users (
@@ -290,6 +336,8 @@ CREATE TABLE bookings (
 );
 ```
 
+</details>
+
 ### 5.3 Data Flow Diagrams
 
 **Level 0 – Context Diagram**
@@ -342,91 +390,60 @@ sequenceDiagram
 
     A->>UI: Select tickets and click Pay
     UI->>API: POST /api/bookings (JWT)
-    API->>DB: BEGIN; lock ticket row; check availability
-    API->>DB: Create PENDING booking; reserve seats
+    API->>DB: BEGIN, lock ticket row, check availability
+    API->>DB: Create PENDING booking, reserve seats
     API->>S: Create PaymentIntent
     S-->>API: client_secret
     API-->>UI: client_secret and booking id
     UI->>S: Confirm card payment
     S-->>API: Webhook payment_intent.succeeded
-    API->>DB: Mark CONFIRMED; generate QR code
+    API->>DB: Mark CONFIRMED, generate QR code
     API->>M: Send confirmation and ticket
     API-->>UI: Booking confirmed
 ```
 
-Pending bookings that are not paid within a timeout (for example 10 minutes) are automatically cancelled and their seats released.
+*Pending bookings unpaid after 10 minutes are automatically cancelled and their held seats released.*
 
 ---
 
 ## 6. Coding
 
-### 6.1 Tech Stack Selection
+### 6.1 Tech Stack & Modules
 
-| Layer | Technology | Reason |
-|---|---|---|
-| Frontend | React with Next.js, Tailwind CSS | Server-side rendering for SEO of event pages, responsive UI |
-| Backend | Node.js with Express.js | Fast, widely used, same language as frontend |
-| Database | PostgreSQL | ACID transactions and relational integrity for bookings and payments |
-| Payments | Stripe API | Secure, PCI-compliant; card data never touches our server |
-| Auth | JWT, bcrypt | Stateless, scalable authentication |
-| Email | Nodemailer (SMTP) | Simple transactional email |
-| Caching (optional) | Redis | Faster event listing queries |
-| Tooling | Git, Postman, Jest, Docker | Version control, API testing, unit tests, deployment |
+| Layer | Technology | Why It Was Chosen |
+| :--- | :--- | :--- |
+| **Frontend** | React + Next.js + Tailwind CSS | SSR for SEO-friendly event pages and responsive UI |
+| **Backend** | Node.js + Express.js | Fast REST API sharing JavaScript/TypeScript ecosystem |
+| **Database** | PostgreSQL (+ optional Redis) | ACID transactions and relational integrity for bookings |
+| **Payments** | Stripe API | PCI-compliant payment intents & webhooks |
+| **Auth & Email** | JWT + bcrypt · Nodemailer (SMTP) | Stateless auth and reliable transactional emails |
+| **Tooling** | Git, Postman, Jest, Docker | Version control, API testing, unit tests, containers |
 
-*If you prefer the MERN variant, replace PostgreSQL with MongoDB and use multi-document transactions for booking.*
+*MERN alternative: swap PostgreSQL for MongoDB using multi-document transactions for booking.*
 
-### 6.2 API Design
-
-| Method | Endpoint | Access | Description |
-|---|---|---|---|
-| POST | `/api/auth/register` | Public | Register a user |
-| POST | `/api/auth/login` | Public | Login and receive JWT |
-| GET | `/api/auth/me` | Authenticated | Current user profile |
-| PUT | `/api/users/me` | Authenticated | Update attendee profile |
-| GET | `/api/events` | Public | Search and filter (`?q=&city=&category=&date=&price=`) |
-| GET | `/api/events/:id` | Public | Event details and ticket tiers |
-| POST | `/api/organizer/events` | Organizer | Create event |
-| PUT | `/api/organizer/event/:id` | Organizer (owner) | Update or publish event |
-| DELETE | `/api/organizer/event/:id` | Organizer, Admin | Cancel event |
-| POST | `/api/booking` | Attendee | Create booking and payment intent |
-| POST | `/api/payments/webhook` | Stripe only | Payment status webhook |
-| GET | `/api/booking/me` | Attendee | My bookings and tickets |
-| PATCH | `/api/booking/:id/cancel` | Attendee | Cancel booking |
-| POST | `/api/checkin` | Organizer | Validate QR and check in |
-| GET | `/api/organizer/analytics/:eventId` | Organizer | Sales, revenue, check-in stats |
-| POST | `/api/events/:id/reviews` | Attendee | Submit post-event review |
-| GET | `/api/events/:id/reviews` | Public | List reviews |
-| GET | `/api/admin/users` | Admin | Manage users |
-
-### 6.3 Modules
+<details>
+<summary><b>🧩 Backend Modules & Project Structure</b></summary>
 
 | Module | Responsibilities |
-|---|---|
-| **AuthModule** | Registration, login, password hashing, JWT issuance and verification, role-based access control, profile management |
-| **EventModule** | Event CRUD, ticket tiers, categories, search and filtering, publishing workflow |
-| **BookingModule** | Seat reservation with row locking, Stripe payment intent creation, webhook handling, QR ticket generation, cancellation and refunds, check-in |
-| **AnalyticsModule** | Aggregated sales, revenue, check-in and audience metrics for the organizer dashboard; review summaries |
-| **NotificationModule** | Booking confirmations, reminders, cancellations via email |
-| **CommunityModule** | Attendee profiles, attendee lists with privacy controls, reviews and feedback |
+| :--- | :--- |
+| **AuthModule** | Registration, login, bcrypt hashing, JWT issuance, RBAC, profile management |
+| **EventModule** | Event CRUD, ticket tiers, categories, search/filtering, publishing workflow |
+| **BookingModule** | Seat locking, Stripe PaymentIntents, webhook confirmation, QR issuance, check-in |
+| **AnalyticsModule** | Sales, revenue, check-in rate, and post-event review aggregation |
+| **NotificationModule** | Confirmation, reminder, and cancellation emails via SMTP |
+| **CommunityModule** | Attendee profiles, privacy-controlled attendee lists, reviews |
 
-### 6.4 Project Structure
-
-```
+```text
 eventsphere/
 ├── client/                         # Next.js front end
-│   ├── app/ (or pages/)            # Home, events/[id], dashboard, login
+│   ├── app/                        # Home, events/[id], dashboard, login
 │   ├── components/                 # EventCard, SearchBar, TicketView, Charts
 │   ├── lib/                        # API client, auth helpers
 │   └── package.json
 ├── server/
 │   ├── src/
 │   │   ├── config/                 # db.js, stripe.js, env
-│   │   ├── modules/
-│   │   │   ├── auth/               # routes, controller, service
-│   │   │   ├── events/
-│   │   │   ├── booking/
-│   │   │   ├── analytics/
-│   │   │   └── community/
+│   │   ├── modules/                # auth, events, booking, analytics, community
 │   │   ├── middleware/             # authenticate, authorize, validate, errors
 │   │   ├── utils/                  # qr.js, mailer.js
 │   │   └── app.js
@@ -437,7 +454,24 @@ eventsphere/
 └── README.md
 ```
 
-### 6.5 Key Code Samples
+</details>
+
+### 6.2 REST API Endpoints
+
+| Method | Endpoint | Access | Description |
+| :---: | :--- | :---: | :--- |
+| `POST` | `/api/auth/register` · `/api/auth/login` | `Public` | Register user or login and receive JWT |
+| `GET` / `PUT` | `/api/auth/me` · `/api/users/me` | `Auth` | Fetch or update attendee profile |
+| `GET` | `/api/events` · `/api/events/:id` | `Public` | Search/filter events (`?q=&city=&category=&date=&price=`) |
+| `POST` / `PUT` / `DELETE` | `/api/organizer/events` · `/api/organizer/event/:id` | `Organizer` | Create, update/publish, or cancel events |
+| `POST` / `GET` / `PATCH` | `/api/booking` · `/api/booking/me` · `/api/booking/:id/cancel` | `Attendee` | Reserve seats, view QR tickets, or cancel |
+| `POST` | `/api/payments/webhook` | `Stripe` | Verify payment signature & confirm booking |
+| `POST` / `GET` | `/api/checkin` · `/api/organizer/analytics/:eventId` | `Organizer` | Validate QR check-in & fetch live analytics |
+| `POST` / `GET` | `/api/events/:id/reviews` | `Attendee / Public` | Submit or list post-event reviews |
+| `GET` | `/api/admin/users` | `Admin` | User and platform moderation |
+
+<details>
+<summary><b>💻 Key Code Samples (Seat-Safe Booking, Stripe Webhook, Search & Analytics)</b></summary>
 
 **Seat-safe booking and payment intent (`modules/booking/booking.service.js`)**
 
@@ -467,7 +501,7 @@ exports.createBooking = async (userId, { eventId, ticketId, quantity }) => {
     );
 
     const intent = await stripe.paymentIntents.create({
-      amount: Math.round(total * 100),   // smallest currency unit
+      amount: Math.round(total * 100),
       currency: 'inr',
       metadata: { userId, eventId, ticketId, quantity }
     });
@@ -490,7 +524,7 @@ exports.createBooking = async (userId, { eventId, ticketId, quantity }) => {
 };
 ```
 
-**Stripe webhook – confirm booking and issue QR (`modules/booking/webhook.controller.js`)**
+**Stripe webhook – confirm booking & issue QR (`modules/booking/webhook.controller.js`)**
 
 ```javascript
 const crypto = require('crypto');
@@ -501,7 +535,7 @@ exports.handleWebhook = async (req, res) => {
   let event;
   try {
     event = stripe.webhooks.constructEvent(
-      req.body,                                  // raw body
+      req.body,
       req.headers['stripe-signature'],
       process.env.STRIPE_WEBHOOK_SECRET
     );
@@ -511,19 +545,17 @@ exports.handleWebhook = async (req, res) => {
 
   if (event.type === 'payment_intent.succeeded') {
     const qr = crypto.randomUUID();
-    // Idempotent: only updates a booking still pending
     await pool.query(
       `UPDATE bookings SET status = 'confirmed', qr_code = $1
         WHERE payment_intent_id = $2 AND status = 'pending'`,
       [qr, event.data.object.id]
     );
-    // enqueue confirmation email here
   }
   res.json({ received: true });
 };
 ```
 
-**Search and filter (`modules/events/events.service.js`)**
+**Search & filter (`modules/events/events.service.js`)**
 
 ```javascript
 exports.searchEvents = async ({ q, city, category, from, maxPrice }) => {
@@ -562,28 +594,26 @@ exports.eventStats = async (eventId) => {
 };
 ```
 
-### 6.6 Setup Instructions
+</details>
+
+### 6.3 Quick Setup
 
 ```bash
-git clone <repository-url> && cd eventsphere
+git clone https://github.com/agamdeeps169-star/Event-Sphere.git && cd Event-Sphere
 
-# Database
+# 1. PostgreSQL Setup
 createdb eventsphere
 psql eventsphere < database/schema.sql
 psql eventsphere < database/seed.sql
 
-# Environment (.env in /server)
-#   DATABASE_URL=postgres://user:pass@localhost:5432/eventsphere
-#   JWT_SECRET=<long-random-string>
-#   STRIPE_SECRET_KEY=sk_test_...
-#   STRIPE_WEBHOOK_SECRET=whsec_...
-#   SMTP_HOST / SMTP_USER / SMTP_PASS
+# 2. Configure /server/.env
+# DATABASE_URL, JWT_SECRET, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SMTP_*
 
-# Run
+# 3. Start Backend & Frontend
 cd server && npm install && npm run dev      # API on :5000
 cd client && npm install && npm run dev      # UI on :3000
 
-# Forward Stripe webhooks locally
+# 4. Forward Stripe Webhooks Locally
 stripe listen --forward-to localhost:5000/api/payments/webhook
 ```
 
@@ -591,17 +621,16 @@ stripe listen --forward-to localhost:5000/api/payments/webhook
 
 ## 7. Snapshots Output
 
-### 7.1 UI/UX Wireframes
+<details>
+<summary><b>🖼️ 7.1 UI/UX Wireframes (Home, Event Detail & Organizer Dashboard)</b></summary>
 
-*Low-fidelity wireframes. Replace or supplement with final screenshots or Figma exports from the running application.*
+*Low-fidelity wireframes. Replace or supplement with final screenshots or Figma exports.*
 
-**Home Page**
-
-```
+```text
 +--------------------------------------------------------------+
-|  EventSphere     [ Search events... ] [City v] [Search]  Login|
+|  EventSphere     [ Search events... ] [City v] [Search] Login|
 +--------------------------------------------------------------+
-|  Categories:  [Music] [Tech] [Workshops] [Sports] [Community] |
+|  Categories:  [Music] [Tech] [Workshops] [Sports] [Community]|
 |                                                              |
 |  Featured Events                                             |
 |  +-------------+  +-------------+  +-------------+           |
@@ -610,35 +639,24 @@ stripe listen --forward-to localhost:5000/api/payments/webhook
 |  |  Date, City |  |  Date, City |  |  Date, City |           |
 |  |  From Rs.499|  |  Free       |  |  From Rs.999|           |
 |  +-------------+  +-------------+  +-------------+           |
-|                                                              |
-|  Filters: Date [__] Price [____] Category [____]             |
-|  Upcoming near you  ...  (event cards grid)                  |
 +--------------------------------------------------------------+
 ```
 
-**Event Detail View**
-
-```
+```text
 +--------------------------------------------------------------+
 |  [ Large banner image ]                                      |
 |  Event Title                         * 4.6 (128 reviews)     |
 |  Date | Time | Venue, City | Organizer: Org Name             |
 +------------------------------------------+-------------------+
 |  About this event                        |  Tickets          |
-|  Description text ...                    |  Early Bird Rs.499|
-|                                          |  [ - 1 + ]        |
-|  Agenda / Speakers                       |  General  Rs.799  |
-|                                          |  [ - 0 + ]        |
-|  Who's attending (public profiles)       |  Total: Rs.499    |
+|  Agenda / Speakers                       |  Early Bird Rs.499|
+|  Who's attending (public profiles)       |  [ - 1 + ]        |
 |  (o)(o)(o)(o) +120 others                |  [ Book Now ]     |
-|                                          |  12 seats left    |
-|  Reviews                                 |                   |
+|  Reviews                                 |  12 seats left    |
 +------------------------------------------+-------------------+
 ```
 
-**Organizer Dashboard**
-
-```
+```text
 +--------------------------------------------------------------+
 |  Organizer Dashboard                [ + Create Event ]       |
 +--------------------------------------------------------------+
@@ -649,93 +667,69 @@ stripe listen --forward-to localhost:5000/api/payments/webhook
 |     /\    /\___/\                  |  Early Bird  ########   |
 |  __/  \__/                         |  General     #####      |
 +--------------------------------------------------------------+
-|  Recent Bookings                                             |
-|  Name        Tier        Qty   Amount    Status              |
-|  A. Sharma   Early Bird   2    Rs.998    Confirmed           |
-+--------------------------------------------------------------+
 ```
 
-**Additional screens to capture:** Login/Sign-up, Checkout with Stripe payment form, Booking confirmation with QR ticket, My Bookings, Attendee Profile, Review form, Check-in screen, Admin panel.
+</details>
 
-### 7.2 Terminal / Logs
+<details>
+<summary><b>📟 7.2 Sample Terminal Logs & Stripe Webhook Output</b></summary>
 
-*Sample output showing what a healthy run looks like. Replace with your own captured logs.*
-
-**Server start and database connection**
-
-```
+```text
 $ npm run dev
-[nodemon] starting `node server.js`
-[INFO] Environment: development
 [INFO] PostgreSQL connected: eventsphere@localhost:5432
 [INFO] Stripe client initialised (test mode)
-[INFO] SMTP transporter verified
 [INFO] EventSphere API listening on http://localhost:5000
-```
 
-**Booking and payment flow**
-
-```
 [INFO]  POST /api/booking 201  user=7c1e...  event=a93f...  qty=2  (184 ms)
 [INFO]  Seats reserved: tier "Early Bird" sold 118/150
 [INFO]  Stripe PaymentIntent created: pi_3Nx...  amount=99800 currency=inr
 [INFO]  Webhook received: payment_intent.succeeded  pi_3Nx...
-[INFO]  Booking 5d2b... status pending -> confirmed
-[INFO]  QR ticket issued: 3f6a1b9e-...-c20d
-[INFO]  Confirmation email sent to a.sharma@example.com
-```
-
-**Sample payment API response (test mode, abbreviated)**
-
-```json
-{
-  "id": "pi_3NxExample",
-  "object": "payment_intent",
-  "amount": 99800,
-  "currency": "inr",
-  "status": "succeeded",
-  "metadata": { "eventId": "a93f...", "quantity": "2" }
-}
-```
-
-**Check-in and error handling**
-
-```
+[INFO]  Booking 5d2b... status pending -> confirmed | QR issued: 3f6a1b9e-...
 [INFO]  POST /api/checkin 200  ticket=3f6a1b9e-...  Check-in successful
 [WARN]  POST /api/checkin 409  ticket=3f6a1b9e-...  Ticket already used
-[WARN]  POST /api/booking 409  Sold out: tier "Early Bird"
 ```
+
+</details>
 
 ---
 
 ## 8. Project Limitation and Future Scope
 
-### Limitations
-
-- **Massive concurrent traffic:** Flash-sale scenarios (for example a popular concert opening) would require advanced load balancing, queueing and autoscaling, beyond the current deployment.
-- **Multi-currency international payments:** Only a single currency per event is supported; currency conversion, regional tax rules and cross-border payouts are not handled.
-- **Physical security management:** The system validates digital tickets only. It does not integrate with turnstiles, crowd control, ID verification or on-site safety management.
-- **Networking depth:** Networking is based on profiles and interests with no intelligent matching in this version.
-- **Platform reach:** Web only, with no native mobile apps or offline check-in.
-- **Notifications:** Email only, with no SMS or push support.
-
-### Future Scope
-
-- **AI-driven suggestions:** Personalized event recommendations and real-time "people you should meet" matching based on interests, bookings and attendance history.
-- **Virtual Reality (VR) and hybrid event support:** Immersive virtual venues and live-stream integration for remote attendees.
-- **Blockchain-based verifiable ticketing:** Tamper-proof, transferable tickets that reduce fraud and enable controlled resale.
-- **Native mobile apps** with camera QR scanning and offline mode.
-- **Multi-currency and global payments,** including localized payment methods and automated tax handling.
-- **Scalability upgrades:** Microservices, message queues, CDN, read replicas and Kubernetes autoscaling.
-- **Reserved seating** with interactive seat maps.
-- **Calendar and social integrations** (Google Calendar, LinkedIn sharing).
+<table>
+  <tr>
+    <th width="50%">⚠️ Current Limitations</th>
+    <th width="50%">🚀 Future Scope</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li><b>Massive concurrent traffic:</b> Flash-sale bursts need queueing &amp; autoscaling.</li>
+        <li><b>Multi-currency payments:</b> Single currency per event; no regional tax engine.</li>
+        <li><b>Physical security:</b> Validates digital QR only (no turnstile hardware).</li>
+        <li><b>Networking depth:</b> Profile-based without AI matchmaking yet.</li>
+        <li><b>Platform &amp; alerts:</b> Web-only UI and email-only notifications.</li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li><b>AI Matchmaking:</b> Real-time event &amp; attendee ("people to meet") recommendations.</li>
+        <li><b>VR &amp; Hybrid Events:</b> Live-stream &amp; immersive virtual venue support.</li>
+        <li><b>Blockchain Ticketing:</b> Tamper-proof, verifiable, controlled ticket transfers.</li>
+        <li><b>Native Mobile Apps:</b> Offline camera QR check-in &amp; push alerts.</li>
+        <li><b>Scale &amp; Integrations:</b> Microservices, seat maps, Google Calendar &amp; LinkedIn.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## 9. References
 
-**Official documentation**
+<details>
+<summary><b>📚 Official Documentation, Platforms &amp; Books (22 References)</b></summary>
 
+**Official documentation**
 1. React Documentation – https://react.dev
 2. Next.js Documentation – https://nextjs.org/docs
 3. Node.js Documentation – https://nodejs.org/docs
@@ -752,15 +746,15 @@ $ npm run dev
 14. Mermaid Diagram Syntax – https://mermaid.js.org
 
 **Platforms studied**
-
 15. Eventbrite – https://www.eventbrite.com
 16. Meetup – https://www.meetup.com
 17. LinkedIn Events – https://www.linkedin.com
 
 **Books and articles**
-
 18. Kleppmann, M., *Designing Data-Intensive Applications*, O'Reilly Media.
 19. Sommerville, I., *Software Engineering*, Pearson.
 20. Pressman, R. S., *Software Engineering: A Practitioner's Approach*, McGraw-Hill.
 21. Elmasri, R. and Navathe, S. B., *Fundamentals of Database Systems*, Pearson.
 22. Newman, S., *Building Microservices*, O'Reilly Media.
+
+</details>
